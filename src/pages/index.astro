@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import RegressionBars from '../components/RegressionBars.astro';
+import TestResults from '../components/TestResults.astro';
+import { person, jobs, caseStudies, otherProjects, certifications } from '../data/content.js';
+
+const mail = (subject) => `mailto:${person.email}?subject=${encodeURIComponent(subject)}`;
+---
+
+<Base
+  title="Fredrick Irubor, Senior QA Engineer in Lagos"
+  description="Senior QA engineer in Lagos. I build automated API, UI and performance tests. Available for QA roles, freelance work and consulting."
+>
+  <div class="hero">
+    <div class="wrap">
+      <h1>I’m Fredrick, a QA engineer. I find the bugs, then build the tests that keep them out.</h1>
+      <RegressionBars />
+    </div>
+  </div>
+
+  <section id="about" class="wrap about">
+    <h2>From jamming signals to testing software</h2>
+    <div class="about-text">
+      <p>
+        I studied electrical and electronic engineering at the University of Benin (B.Eng, second
+        class upper, 2017), where my final project was a GSM signal jammer. I had to understand how a system works well enough to
+        stop it working, which turned out to be good preparation for testing.
+      </p>
+      <p>
+        Since 2019 I’ve tested software for two Nigerian banks and a payments company. Most of
+        that work is API automation, performance testing and getting tests to run inside the
+        delivery pipeline, so the team hears about a problem before its customers do.
+      </p>
+      <p>
+        I live in Lagos. Away from work I swim, jog, read novels, tinker with Linux and follow
+        what’s happening in generative AI.
+      </p>
+    </div>
+  </section>
+
+  <section id="work" class="wrap">
+    <h2>Where I’ve worked</h2>
+    {
+      jobs.map((job) => (
+        <article class="job">
+          <p class="job-period">{job.period}</p>
+          <div>
+            <h3>{job.company}</h3>
+            <p class="job-role">{job.role}</p>
+            <p class="job-lead">{job.lead}</p>
+            <ul>
+              {job.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <p class="tools">{job.tools}</p>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section id="projects" class="wrap">
+    <h2>Things I’ve built</h2>
+    {
+      caseStudies.map((project) => (
+        <article class="case">
+          <h3>
+            <a href={project.link}>{project.title}</a>
+          </h3>
+          <div>
+            <p class="case-problem">{project.problem}</p>
+            <p>{project.approach}</p>
+            <p>{project.result}</p>
+            <p class="tools">{project.tools}</p>
+          </div>
+        </article>
+      ))
+    }
+    <ul class="other-projects">
+      {
+        otherProjects.map((project) => (
+          <li>
+            <a href={project.link}>{project.title}</a>
+            <span>{project.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="certifications" class="wrap">
+    <h2>Certifications</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Certificate</th>
+          <th scope="col">Issuer</th>
+          <th scope="col">Proof</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          certifications.map((cert) => (
+            <tr>
+              <th scope="row">
+                {cert.name}
+                {cert.code && <span class="cert-code">{cert.code}</span>}
+              </th>
+              <td>{cert.issuer}</td>
+              <td>
+                {cert.link ? (
+                  <a href={cert.link} aria-label={`Verify ${cert.issuer} ${cert.name}`}>
+                    Verify
+                  </a>
+                ) : (
+                  <span class="muted">On request</span>
+                )}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="also">
+      I also work with Python, JavaScript, Java, SQL (MSSQL, Oracle, MySQL), LoadNinja and Linux.
+    </p>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Work with me</h2>
+      <div class="routes">
+        <div>
+          <h3>You’re hiring</h3>
+          <p>
+            I’m interested in senior QA and test automation roles.
+          </p>
+          <p>
+            <a class="action" href={mail('QA role')}>Email me about a role</a>
+          </p>
+        </div>
+        <div>
+          <h3>You need a hand with testing</h3>
+          <p>
+            I take on freelance and consulting work: automating API tests, finding performance
+            bottlenecks, or getting the tests you already have into your pipeline.
+          </p>
+          <p>
+            <a class="action" href={mail('Testing project')}>Email me about a project</a>
+          </p>
+        </div>
+      </div>
+      <p class="elsewhere">
+        <a href={`mailto:${person.email}`}>{person.email}</a>
+        <a href={person.linkedin}>LinkedIn</a>
+        <a href={person.github}>GitHub</a>
+      </p>
+    </div>
+  </section>
+
+  <TestResults slot="footer" />
+</Base>

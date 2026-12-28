@@ -3,6 +3,30 @@
     "id": "redeploy-portfolio",
     "execute-command": "/home/ubuntu/portfolio/scripts/redeploy-portfolio.sh",
     "command-working-directory": "/home/ubuntu/portfolio",
-    "response-message": "Executing portfolio redeploy..."
+    "response-message": "Executing portfolio redeploy...",
+    "trigger-rule": {
+      "and": [
+        {
+          "match": {
+            "type": "payload-hmac-sha256",
+            "secret": "{{ getenv "PORTFOLIO_WEBHOOK_SECRET" | js }}",
+            "parameter": {
+              "source": "header",
+              "name": "X-Hub-Signature-256"
+            }
+          }
+        },
+        {
+          "match": {
+            "type": "value",
+            "value": "refs/heads/main",
+            "parameter": {
+              "source": "payload",
+              "name": "ref"
+            }
+          }
+        }
+      ]
+    }
   }
 ]
