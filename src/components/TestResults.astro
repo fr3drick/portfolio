@@ -1,0 +1,76 @@
+---
+import results from '../data/test-results.json';
+import { person } from '../data/content.js';
+
+const liveUrl = `https://raw.githubusercontent.com/${person.repo}/ci-results/test-results.json`;
+const formatDate = (iso) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<footer class="results" data-live-url={liveUrl}>
+  <div class="wrap">
+    <h2>I test my own site too</h2>
+    <p class="results-summary" data-summary>
+      {
+        results.finishedAt
+          ? `Last recorded run: ${formatDate(results.finishedAt)}.`
+          : 'No test run has been recorded yet.'
+      }
+    </p>
+    <ul class="results-list" data-groups>
+      {
+        results.groups.map((group) => (
+          <li class:list={[{ failed: group.failed > 0 }]}>
+            <span>{group.name}</span>
+            <strong>{group.failed > 0 ? `${group.failed} failed` : `${group.passed} passed`}</strong>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="results-links">
+      <a href={results.runUrl ?? `https://github.com/${person.repo}`} data-run-link>
+        {results.runUrl ? 'See the full run' : 'See the code and tests'}
+      </a>
+      <span>&copy; {new Date().getFullYear()} {person.name}</span>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // CI publishes results after the site is deployed, so newer ones are picked up here.
+  const footer = document.querySelector('.results');
+
+  async function showLatest() {
+    const response = await fetch(footer.dataset.liveUrl);
+    if (!response.ok) return;
+    const latest = await response.json();
+    if (!latest.finishedAt || !Array.isArray(latest.groups)) return;
+
+    const date = new Date(latest.finishedAt).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+    footer.querySelector('[data-summary]').textContent = `Last recorded run: ${date}.`;
+    footer.querySelector('[data-groups]').replaceChildren(
+      ...latest.groups.map((group) => {
+        const item = document.createElement('li');
+        const name = document.createElement('span');
+        const outcome = document.createElement('strong');
+        name.textContent = group.name;
+        outcome.textContent = group.failed > 0 ? `${group.failed} failed` : `${group.passed} passed`;
+        item.classList.toggle('failed', group.failed > 0);
+        item.append(name, outcome);
+        return item;
+      }),
+    );
+    if (latest.runUrl?.startsWith('https://github.com/')) {
+      const link = footer.querySelector('[data-run-link]');
+      link.href = latest.runUrl;
+      link.textContent = 'See the full run';
+    }
+  }
+
+  showLatest().catch(() => {});
+</script>

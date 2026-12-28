@@ -1,0 +1,28 @@
+---
+import { regressionRuns } from '../data/content.js';
+
+// Every bar shares one scale, so lengths can be compared across both employers.
+const longest = Math.max(...regressionRuns.map((run) => run.before.minutes));
+const width = (minutes) => `${((minutes / longest) * 100).toFixed(2)}%`;
+---
+
+<div class="runs">
+  {
+    regressionRuns.map((run) => (
+      <section class="run" aria-label={`${run.scope} at ${run.employer}`}>
+        <p class="run-title">
+          <strong>{run.scope}</strong> at {run.employer}
+        </p>
+        <p class="bar-row">
+          <span class="bar" style={`width:${width(run.before.minutes)}`} />
+          <span class="bar-label">Before: {run.before.label}</span>
+        </p>
+        <p class="bar-row bar-row-after">
+          <span class="bar" style={`width:${width(run.after.minutes)}`} />
+          <span class="bar-label">After: {run.after.label}</span>
+        </p>
+      </section>
+    ))
+  }
+  <p class="runs-note">All four bars are drawn to the same scale.</p>
+</div>

@@ -1,0 +1,32 @@
+{
+  "finishedAt": "2026-12-28T17:48:32.415Z",
+  "commit": "d92da2921c7aa2c3acf9622d2b9a855b361c1b67",
+  "runUrl": null,
+  "groups": [
+    {
+      "name": "Content and navigation",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "Layout",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "name": "Accessibility",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "Performance",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "name": "Published test results",
+      "passed": 2,
+      "failed": 0
+    }
+  ]
+}
