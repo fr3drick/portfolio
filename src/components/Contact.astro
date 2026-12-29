@@ -1,0 +1,34 @@
+---
+import { person } from '../data/content.js';
+
+// Each route is { title, text, subject }, where subject starts the email.
+const { role, project } = Astro.props;
+const mail = (subject) => `mailto:${person.email}?subject=${encodeURIComponent(subject)}`;
+---
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Work with me</h2>
+    <div class="routes">
+      <div>
+        <h3>{role.title}</h3>
+        <p>{role.text}</p>
+        <p>
+          <a class="action" href={mail(role.subject)}>Email me about a role</a>
+        </p>
+      </div>
+      <div>
+        <h3>{project.title}</h3>
+        <p>{project.text}</p>
+        <p>
+          <a class="action" href={mail(project.subject)}>Email me about a project</a>
+        </p>
+      </div>
+    </div>
+    <p class="elsewhere">
+      <a href={`mailto:${person.email}`}>{person.email}</a>
+      <a href={person.linkedin}>LinkedIn</a>
+      <a href={person.github}>GitHub</a>
+    </p>
+  </div>
+</section>

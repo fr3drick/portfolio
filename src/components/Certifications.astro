@@ -1,0 +1,35 @@
+---
+import NewTabLink from './NewTabLink.astro';
+
+const { certifications } = Astro.props;
+---
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Certificate</th>
+      <th scope="col">Issuer</th>
+      <th scope="col">Proof</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      certifications.map((cert) => (
+        <tr>
+          <th scope="row">
+            {cert.name}
+            {cert.code && <span class="cert-code">{cert.code}</span>}
+          </th>
+          <td>{cert.issuer}</td>
+          <td>
+            {cert.link ? (
+              <NewTabLink href={cert.link} text="Verify" label={`Verify ${cert.issuer} ${cert.name}`} />
+            ) : (
+              <span class="muted">On request</span>
+            )}
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

@@ -3,19 +3,22 @@ import '@fontsource-variable/archivo/standard.css';
 import '../styles/global.css';
 import { person } from '../data/content.js';
 
-const { title, description } = Astro.props;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
-const image = Astro.site ? new URL('/og.png', Astro.site) : null;
+// home is the page that the menu links belong to.
+const { title, description, theme = 'qa', home = '/', image: imagePath = '/og.png' } = Astro.props;
+const themeColors = { qa: '#ffc91f', devops: '#7cc6ff' };
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
+const canonical = Astro.site ? new URL(path, Astro.site) : null;
+const image = Astro.site ? new URL(imagePath, Astro.site) : null;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffc91f" />
+    <meta name="theme-color" content={themeColors[theme]} />
     <link rel="icon" href="/favicon.ico" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
@@ -29,12 +32,12 @@ const image = Astro.site ? new URL('/og.png', Astro.site) : null;
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="site-name" href="/">{person.name}</a>
+        <a class="site-name" href={home}>{person.name}</a>
         <nav aria-label="Main">
-          <a href="/#about">About</a>
-          <a href="/#work">Work</a>
-          <a href="/#projects">Projects</a>
-          <a href="/#contact">Contact</a>
+          <a href={`${home}#about`}>About</a>
+          <a href={`${home}#work`}>Work</a>
+          <a href={`${home}#projects`}>Projects</a>
+          <a href={`${home}#contact`}>Contact</a>
         </nav>
       </div>
     </header>
