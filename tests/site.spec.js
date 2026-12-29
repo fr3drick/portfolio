@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['/', '/devops'];
+const resumes = ['/qa', '/devops'];
+const pages = ['/', ...resumes];
 const liveResults = '**/ci-results/test-results.json';
 
 // Tests must not depend on GitHub being reachable.
@@ -10,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('Content and navigation', () => {
-  for (const path of pages) {
+  for (const path of resumes) {
     test(`every menu link on ${path} leads to a visible section`, async ({ page }) => {
       await page.goto(path);
       const links = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
@@ -26,7 +27,7 @@ test.describe('Content and navigation', () => {
     });
   }
 
-  for (const path of pages) {
+  for (const path of resumes) {
     test(`the contact button on ${path} opens an email to Fredrick`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole('link', { name: 'Email me about a role' })).toHaveAttribute(
@@ -36,7 +37,7 @@ test.describe('Content and navigation', () => {
     });
   }
 
-  for (const path of pages) {
+  for (const path of resumes) {
     test(`project, certificate and test run links on ${path} open in a new tab`, async ({ page }) => {
       await page.goto(path);
       const links = page.locator('#projects a, #certifications a, .results a');
@@ -49,14 +50,25 @@ test.describe('Content and navigation', () => {
     });
   }
 
-  test('the DevOps page has its own title and colour', async ({ page }) => {
-    const accent = () => page.locator('.hero').evaluate((hero) => getComputedStyle(hero).backgroundColor);
+  test('the landing page links to email, LinkedIn and GitHub', async ({ page }) => {
     await page.goto('/');
-    const qaAccent = await accent();
-    await page.goto('/devops');
-    await expect(page).toHaveTitle(/DevOps Engineer/);
-    expect(await accent()).not.toBe(qaAccent);
+    const main = page.getByRole('main');
+    await expect(main.locator('a[href="mailto:fredrickirubor@gmail.com"]')).toBeVisible();
+    await expect(main.locator('a[href^="https://linkedin.com/in/"]')).toBeVisible();
+    await expect(main.locator('a[href^="https://github.com/"]')).toBeVisible();
   });
+
+  test('every page has its own title and colour', async ({ page }) => {
+    const seen = [];
+    for (const path of pages) {
+      await page.goto(path);
+      const colour = await page.locator('.hero').evaluate((hero) => getComputedStyle(hero).backgroundColor);
+      seen.push({ title: await page.title(), colour });
+    }
+    expect(new Set(seen.map(({ title }) => title)).size).toBe(pages.length);
+    expect(new Set(seen.map(({ colour }) => colour)).size).toBe(pages.length);
+  });
+
 
   test('unknown addresses show the not found page', async ({ page }) => {
     const response = await page.goto('/no-such-page');
@@ -67,7 +79,7 @@ test.describe('Content and navigation', () => {
 
 test.describe('Layout', () => {
   test('regression bars are drawn to scale', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/qa');
     const widths = await page
       .locator('.bar')
       .evaluateAll((bars) => bars.map((bar) => bar.getBoundingClientRect().width));
@@ -86,7 +98,7 @@ test.describe('Layout', () => {
     expect(Math.abs(after / before - 45 / 1080)).toBeLessThan(0.002);
   });
 
-  for (const path of pages) {
+  for (const path of resumes) {
     test(`sections on ${path} have clear space between them`, async ({ page }) => {
       await page.goto(path);
       const gaps = await page.locator('main > *').evaluateAll((blocks) =>
@@ -165,7 +177,7 @@ test.describe('Published test results', () => {
         headers: { 'access-control-allow-origin': '*' },
       }),
     );
-    await page.goto('/');
+    await page.goto('/qa');
     const footer = page.getByRole('contentinfo');
     await expect(footer).toContainText('2 January 2030');
     await expect(footer).toContainText('3 passed');

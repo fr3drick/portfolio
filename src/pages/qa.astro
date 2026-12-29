@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import RegressionBars from '../components/RegressionBars.astro';
+import Jobs from '../components/Jobs.astro';
+import NewTabLink from '../components/NewTabLink.astro';
+import OtherProjects from '../components/OtherProjects.astro';
+import Certifications from '../components/Certifications.astro';
+import Contact from '../components/Contact.astro';
+import TestResults from '../components/TestResults.astro';
+import { regressionRuns, jobs, caseStudies, otherProjects, certifications } from '../data/content.js';
+---
+
+<Base
+  title="Fredrick Irubor, QA Engineer in Lagos"
+  description="QA engineer in Lagos. I build automated API, UI and performance tests, and get them running in the delivery pipeline."
+  theme="qa"
+  home="/qa"
+  image="/og-qa.png"
+  menu
+>
+  <div class="hero">
+    <div class="wrap">
+      <h1>I’m Fredrick, a QA engineer. I find the bugs, then build the tests that keep them out.</h1>
+      <RegressionBars runs={regressionRuns} note="All four bars are drawn to the same scale." />
+    </div>
+  </div>
+
+  <section id="about" class="wrap about">
+    <h2>From jamming signals to testing software</h2>
+    <div class="about-text">
+      <p>
+        I studied electrical and electronic engineering at the University of Benin (B.Eng, second
+        class upper, 2017), where my final project was a GSM signal jammer. I had to understand how a system works well enough to
+        stop it working, which turned out to be good preparation for testing.
+      </p>
+      <p>
+        Since 2019 I’ve tested software for two Nigerian banks, a payments company and an analytics platform. Most of
+        that work is API automation, performance testing and getting tests to run inside the
+        delivery pipeline, so the team hears about a problem before its customers do.
+      </p>
+      <p>
+        I live in Lagos. Away from work I swim, jog, read novels, tinker with Linux and follow
+        what’s happening in generative AI.
+      </p>
+    </div>
+  </section>
+
+  <section id="work" class="wrap">
+    <h2>Where I’ve worked</h2>
+    <Jobs jobs={jobs} />
+  </section>
+
+  <section id="projects" class="wrap">
+    <h2>Things I’ve built</h2>
+    {
+      caseStudies.map((project) => (
+        <article class="case">
+          <h3>
+            <NewTabLink href={project.link} text={project.title} />
+          </h3>
+          <div>
+            <p class="case-problem">{project.problem}</p>
+            <p>{project.approach}</p>
+            <p>{project.result}</p>
+            <p class="tools">{project.tools}</p>
+          </div>
+        </article>
+      ))
+    }
+    <OtherProjects projects={otherProjects} />
+  </section>
+
+  <section id="certifications" class="wrap">
+    <h2>Certifications</h2>
+    <Certifications certifications={certifications} />
+    <p class="also">
+      I also work with Python, JavaScript, Java, SQL (MSSQL, Oracle, MySQL), LoadNinja and Linux.
+    </p>
+  </section>
+
+  <Contact text="I’m interested in full-time senior QA and test automation roles." subject="QA role" />
+
+  <TestResults slot="footer" />
+</Base>

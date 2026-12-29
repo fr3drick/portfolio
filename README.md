@@ -7,7 +7,8 @@ This website doubles as my resume.
 
 A static site built with [Astro](https://astro.build/) and tested with [Playwright](https://playwright.dev/).
 
-- `src/pages/index.astro`: the QA page at `/`, including the introduction and contact text
+- `src/pages/index.astro`: the landing page at `/`, with a short introduction and contact links
+- `src/pages/qa.astro`: the QA page at `/qa`, including the introduction and contact text
 - `src/pages/devops.astro`: the DevOps page at `/devops`
 - `src/data/content.js`: contact details, and the QA page's jobs, projects and certifications
 - `src/data/devops.js`: the DevOps page's jobs, projects, skills, certifications and education
