@@ -32,9 +32,9 @@ test.describe('Content and navigation', () => {
     }
   });
 
-  test('project and certificate links open in a new tab', async ({ page }) => {
+  test('project, certificate and test run links open in a new tab', async ({ page }) => {
     await page.goto('/');
-    const links = page.locator('#projects a, #certifications a');
+    const links = page.locator('#projects a, #certifications a, .results a');
     expect(await links.count()).toBeGreaterThan(0);
     for (const link of await links.all()) {
       await expect(link).toHaveAttribute('target', '_blank');
@@ -141,6 +141,6 @@ test.describe('Published test results', () => {
     await expect(footer).toContainText('2 January 2030');
     await expect(footer).toContainText('3 passed');
     await expect(footer).toContainText('2 failed');
-    await expect(footer.getByRole('link', { name: 'See the full run' })).toBeVisible();
+    await expect(footer.getByRole('link', { name: 'See the full run, opens in a new tab' })).toBeVisible();
   });
 });
