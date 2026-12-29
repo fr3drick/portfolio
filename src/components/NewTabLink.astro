@@ -1,0 +1,6 @@
+---
+// The label defaults to the visible text; pass one where that text is vague, such as "Verify".
+const { href, text, label = text } = Astro.props;
+---
+
+<a href={href} target="_blank" rel="noopener" aria-label={`${label}, opens in a new tab`}>{text}</a>

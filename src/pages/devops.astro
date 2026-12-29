@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import RegressionBars from '../components/RegressionBars.astro';
+import Jobs from '../components/Jobs.astro';
+import NewTabLink from '../components/NewTabLink.astro';
+import OtherProjects from '../components/OtherProjects.astro';
+import Certifications from '../components/Certifications.astro';
+import Contact from '../components/Contact.astro';
+import TestResults from '../components/TestResults.astro';
+import {
+  pipelineRuns,
+  jobs,
+  featuredProjects,
+  otherProjects,
+  skills,
+  certifications,
+  education,
+} from '../data/devops.js';
+---
+
+<Base
+  title="Fredrick Irubor, DevOps Engineer in Lagos"
+  description="DevOps and cloud engineer in Lagos. I build CI/CD pipelines, automated test and performance gates, and cloud delivery workflows."
+  theme="devops"
+  home="/devops"
+  image="/og-devops.png"
+>
+  <div class="hero">
+    <div class="wrap">
+      <h1>I’m Fredrick, a DevOps and cloud engineer. I build the pipelines that test and ship software.</h1>
+      <RegressionBars runs={pipelineRuns} note="Moved into an AWS CodeBuild pipeline. Both bars are drawn to the same scale." />
+    </div>
+  </div>
+
+  <section id="about" class="wrap about">
+    <h2>Pipelines at work, my own servers on the side</h2>
+    <div class="about-text">
+      <p>
+        I’ve spent 7 years in fintech and banking, building CI/CD pipelines, automated test and
+        performance gates, and cloud-based delivery workflows. I’ve worked hands-on with AWS
+        CodeBuild, Jenkins, Azure Pipelines, GitHub Actions and GitLab CI.
+      </p>
+      <p>
+        I also run my own Linux infrastructure on Oracle Cloud, including a self-hosted GitLab
+        instance and the server behind this page.
+      </p>
+      <p>
+        I’m a Microsoft Certified DevOps Engineer Expert and Azure Developer Associate, and an AWS
+        Certified Cloud Practitioner. I learn new tools quickly and keep my certifications current.
+      </p>
+    </div>
+  </section>
+
+  <section id="work" class="wrap">
+    <h2>Where I’ve worked</h2>
+    <Jobs jobs={jobs} />
+  </section>
+
+  <section id="projects" class="wrap">
+    <h2>Things I run and build</h2>
+    {
+      featuredProjects.map((project) => (
+        <article class="case">
+          <h3>
+            <NewTabLink href={project.link} text={project.title} />
+          </h3>
+          <div>
+            <p class="case-problem">{project.lead}</p>
+            <p>{project.text}</p>
+            <p class="tools">{project.tools}</p>
+          </div>
+        </article>
+      ))
+    }
+    <OtherProjects projects={otherProjects} />
+  </section>
+
+  <section id="skills" class="wrap">
+    <h2>Skills</h2>
+    <dl class="rows">
+      {
+        skills.map((skill) => (
+          <div>
+            <dt>{skill.level}</dt>
+            <dd>{skill.names}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section id="certifications" class="wrap">
+    <h2>Certifications</h2>
+    <Certifications certifications={certifications} />
+  </section>
+
+  <section id="education" class="wrap">
+    <h2>Education</h2>
+    {
+      education.map((entry) => (
+        <article class="job">
+          <p class="job-period">{entry.period}</p>
+          <div>
+            <h3>{entry.school}</h3>
+            <p class="job-role">{entry.degree}</p>
+            <p class="job-text">{entry.text}</p>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <Contact text="I’m interested in full-time DevOps and cloud engineering roles." subject="DevOps role" />
+
+  <TestResults slot="footer" />
+</Base>

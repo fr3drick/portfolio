@@ -1,6 +1,6 @@
 /* The yellow and twin black stripes come from Lagos danfo buses. */
 :root {
-  --yellow: #ffc91f;
+  --accent: #ffc91f;
   --ink: #16150f;
   --ink-soft: #55534a;
   --paper: #ffffff;
@@ -8,6 +8,11 @@
   --fail: #b3261e;
   --gap: clamp(4rem, 9vw, 7.5rem);
   --aside: 15rem;
+}
+
+/* The DevOps page swaps the yellow for a sky blue. Keep in step with themeColors in Base.astro. */
+[data-theme='devops'] {
+  --accent: #7cc6ff;
 }
 
 * {
@@ -99,7 +104,7 @@ h3 {
 
 /* Header */
 .site-header {
-  background: var(--yellow);
+  background: var(--accent);
   padding-block: 1.25rem;
 }
 
@@ -131,7 +136,7 @@ h3 {
 
 /* Opening */
 .hero {
-  background: var(--yellow);
+  background: var(--accent);
   padding-block: clamp(2rem, 6vw, 5rem) 3rem;
 }
 
@@ -175,7 +180,7 @@ h3 {
 
 .run:last-of-type .bar-row:not(.bar-row-after) .bar-label {
   margin-left: -100%;
-  color: var(--yellow);
+  color: var(--accent);
 }
 
 .runs-note {
@@ -255,6 +260,10 @@ main > section {
   margin-top: 0.5rem;
 }
 
+.job-text {
+  margin-top: 0.75rem;
+}
+
 .tools {
   margin-top: 1rem;
   font-size: 1rem;
@@ -265,13 +274,14 @@ main > section {
   margin-top: 1rem;
 }
 
-.other-projects {
+.rows {
   margin-top: 2.5rem;
   border-top: 2px solid var(--ink);
   list-style: none;
 }
 
-.other-projects li {
+.rows li,
+.rows > div {
   display: grid;
   grid-template-columns: var(--aside) 1fr;
   gap: 0 2rem;
@@ -279,7 +289,8 @@ main > section {
   border-bottom: 1px solid var(--rule);
 }
 
-.other-projects a {
+.rows a,
+.rows dt {
   justify-self: start;
   font-weight: 650;
 }
@@ -330,26 +341,22 @@ tbody th {
 /* Contact */
 .contact {
   padding-block: clamp(3rem, 7vw, 5.5rem);
-  background: var(--yellow);
+  background: var(--accent);
 }
 
-.routes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem clamp(2rem, 6vw, 5rem);
-  margin-top: 2.25rem;
-}
-
-.routes > div {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+.contact-text {
   max-width: 32rem;
+  margin-block: 1.5rem;
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-.routes p:last-child {
-  margin-top: auto;
-  padding-top: 0.5rem;
+.contact-note {
+  margin-top: 1.5rem;
+  font-size: 1rem;
 }
 
 .action {
@@ -363,7 +370,7 @@ tbody th {
 }
 
 .action:hover {
-  background: var(--yellow);
+  background: var(--accent);
   color: var(--ink);
 }
 
@@ -416,12 +423,12 @@ tbody th {
 }
 
 .results a:hover {
-  background: var(--yellow);
+  background: var(--accent);
   color: var(--ink);
 }
 
 .results :focus-visible {
-  outline-color: var(--yellow);
+  outline-color: var(--accent);
 }
 
 @media (max-width: 48rem) {
@@ -431,12 +438,12 @@ tbody th {
 
   .about,
   .job,
-  .case,
-  .routes {
+  .case {
     grid-template-columns: 1fr;
   }
 
-  .other-projects li {
+  .rows li,
+  .rows > div {
     grid-template-columns: 1fr;
   }
 

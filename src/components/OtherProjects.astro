@@ -1,0 +1,16 @@
+---
+import NewTabLink from './NewTabLink.astro';
+
+const { projects } = Astro.props;
+---
+
+<ul class="rows">
+  {
+    projects.map((project) => (
+      <li>
+        <NewTabLink href={project.link} text={project.title} />
+        <span>{project.text}</span>
+      </li>
+    ))
+  }
+</ul>

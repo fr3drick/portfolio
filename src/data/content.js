@@ -14,7 +14,7 @@ export const regressionRuns = [
     after: { label: '45 minutes', minutes: 45 },
   },
   {
-    employer: 'First City Monument Bank',
+    employer: 'Access Bank',
     scope: 'API and UI regression',
     before: { label: '48 hours', minutes: 2880 },
     after: { label: '30 minutes', minutes: 30 },
@@ -23,38 +23,50 @@ export const regressionRuns = [
 
 export const jobs = [
   {
+    company: 'Whanalytics AB',
+    role: 'QA Engineer',
+    period: 'Oct 2026 to now',
+    lead: 'Develop the QA strategy for the FREJA Analytics platform.',
+    points: [
+      'Design and run test plans, test cases and automated scripts.',
+      'Build API, UI and performance tests into the CI/CD pipelines, so quality gates run on every build.',
+      'Review specifications and designs with developers, product managers and stakeholders to flag risks before testing starts.',
+    ],
+  },
+  {
     company: 'Verto Financial Technologies',
     role: 'Senior Quality Analyst',
-    period: 'Feb 2024 to now',
+    period: 'Jan 2025 to Sep 2026',
     lead: 'Took the full API regression run from 18 hours to 45 minutes.',
     points: [
-      'Led the move to automated API testing, which now covers over 90% of the organisation’s endpoints.',
+      'Led the move to automated API testing, covering more than 90% of the organisation’s endpoints.',
       'Set up automated API performance testing with JMeter.',
-      'Mentor new colleagues on test automation and testing practice.',
+      'Mentored new colleagues on test automation and testing practice.',
     ],
     tools: 'Postman, JMeter, AWS CodeBuild',
   },
   {
     company: 'First City Monument Bank',
     role: 'Quality Assurance Engineer',
-    period: 'Oct 2022 to Feb 2024',
-    lead: 'Cut API and UI regression from 48 hours to 30 minutes.',
+    period: 'Oct 2022 to Jan 2025',
+    lead: 'Kept more than 95% of releases bug-free each quarter.',
     points: [
-      'Kept more than 95% of releases bug-free, using boundary value analysis and equivalence partitioning to choose what to test.',
+      'Used boundary value analysis, equivalence partitioning and use-case testing to choose what to test.',
       'Worked with DevOps to run high-level tests inside the delivery pipelines.',
     ],
-    tools: 'Postman, RestAssured, Selenium, Cypress, Jenkins, Azure Pipelines',
+    tools: 'Jenkins, Azure Pipelines, Azure DevOps Boards, Jira',
   },
   {
     company: 'Access Bank',
     role: 'Quality Assurance and Software Tester',
     period: 'Nov 2019 to Oct 2022',
-    lead: 'Found the applications most exposed to heavy load, and where they slowed down.',
+    lead: 'Cut API and UI regression from 48 hours to 30 minutes.',
     points: [
-      'Pushed for more automation in the team’s daily testing.',
+      'Led the team’s move to test automation.',
+      'Found the applications most exposed to heavy load, and where they slowed down.',
       'Moved test case management out of spreadsheets and into Zephyr on Jira, and trained the team on it.',
     ],
-    tools: 'Performance testing, Zephyr, Jira',
+    tools: 'Postman, RestAssured, Selenium, Cypress, Zephyr, Jira',
   },
 ];
 

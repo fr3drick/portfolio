@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+const pages = ['/', '/devops'];
 const liveResults = '**/ci-results/test-results.json';
 
 // Tests must not depend on GitHub being reachable.
@@ -9,38 +10,52 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('Content and navigation', () => {
-  test('every menu link leads to a visible section', async ({ page }) => {
-    await page.goto('/');
-    const links = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
-    const count = await links.count();
-    expect(count).toBeGreaterThan(0);
+  for (const path of pages) {
+    test(`every menu link on ${path} leads to a visible section`, async ({ page }) => {
+      await page.goto(path);
+      const links = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
+      const count = await links.count();
+      expect(count).toBeGreaterThan(0);
 
-    for (let i = 0; i < count; i++) {
-      await links.nth(i).click();
-      const { hash } = new URL(page.url());
-      await expect(page.locator(hash)).toBeInViewport();
-    }
-  });
+      for (let i = 0; i < count; i++) {
+        await links.nth(i).click();
+        const { hash, pathname } = new URL(page.url());
+        expect(pathname).toBe(path);
+        await expect(page.locator(hash)).toBeInViewport();
+      }
+    });
+  }
 
-  test('both contact routes open an email to Fredrick', async ({ page }) => {
-    await page.goto('/');
-    for (const name of ['Email me about a role', 'Email me about a project']) {
-      await expect(page.getByRole('link', { name })).toHaveAttribute(
+  for (const path of pages) {
+    test(`the contact button on ${path} opens an email to Fredrick`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole('link', { name: 'Email me about a role' })).toHaveAttribute(
         'href',
         /^mailto:fredrickirubor@gmail\.com\?subject=.+/,
       );
-    }
-  });
+    });
+  }
 
-  test('project, certificate and test run links open in a new tab', async ({ page }) => {
+  for (const path of pages) {
+    test(`project, certificate and test run links on ${path} open in a new tab`, async ({ page }) => {
+      await page.goto(path);
+      const links = page.locator('#projects a, #certifications a, .results a');
+      expect(await links.count()).toBeGreaterThan(0);
+      for (const link of await links.all()) {
+        await expect(link).toHaveAttribute('target', '_blank');
+        await expect(link).toHaveAttribute('rel', 'noopener');
+        await expect(link).toHaveAccessibleName(/, opens in a new tab$/);
+      }
+    });
+  }
+
+  test('the DevOps page has its own title and colour', async ({ page }) => {
+    const accent = () => page.locator('.hero').evaluate((hero) => getComputedStyle(hero).backgroundColor);
     await page.goto('/');
-    const links = page.locator('#projects a, #certifications a, .results a');
-    expect(await links.count()).toBeGreaterThan(0);
-    for (const link of await links.all()) {
-      await expect(link).toHaveAttribute('target', '_blank');
-      await expect(link).toHaveAttribute('rel', 'noopener');
-      await expect(link).toHaveAccessibleName(/, opens in a new tab$/);
-    }
+    const qaAccent = await accent();
+    await page.goto('/devops');
+    await expect(page).toHaveTitle(/DevOps Engineer/);
+    expect(await accent()).not.toBe(qaAccent);
   });
 
   test('unknown addresses show the not found page', async ({ page }) => {
@@ -63,31 +78,43 @@ test.describe('Layout', () => {
     });
   });
 
-  test('sections have clear space between them', async ({ page }) => {
-    await page.goto('/');
-    const gaps = await page.locator('main > *').evaluateAll((blocks) =>
-      blocks
-        .slice(1)
-        .map((block, i) => block.getBoundingClientRect().top - blocks[i].getBoundingClientRect().bottom),
-    );
-    expect(gaps.length).toBeGreaterThan(0);
-    for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(60);
+  test('the pipeline bars on the DevOps page are drawn to scale', async ({ page }) => {
+    await page.goto('/devops');
+    const [before, after] = await page
+      .locator('.bar')
+      .evaluateAll((bars) => bars.map((bar) => bar.getBoundingClientRect().width));
+    expect(Math.abs(after / before - 45 / 1080)).toBeLessThan(0.002);
   });
 
-  for (const width of [320, 768, 1440]) {
-    test(`nothing overflows at ${width}px wide`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 800 });
-      await page.goto('/');
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  for (const path of pages) {
+    test(`sections on ${path} have clear space between them`, async ({ page }) => {
+      await page.goto(path);
+      const gaps = await page.locator('main > *').evaluateAll((blocks) =>
+        blocks
+          .slice(1)
+          .map((block, i) => block.getBoundingClientRect().top - blocks[i].getBoundingClientRect().bottom),
       );
-      expect(overflow).toBe(0);
+      expect(gaps.length).toBeGreaterThan(0);
+      for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(60);
     });
+  }
+
+  for (const path of pages) {
+    for (const width of [320, 768, 1440]) {
+      test(`nothing on ${path} overflows at ${width}px wide`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(path);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow).toBe(0);
+      });
+    }
   }
 });
 
 test.describe('Accessibility', () => {
-  for (const path of ['/', '/no-such-page']) {
+  for (const path of [...pages, '/no-such-page']) {
     test(`no WCAG A or AA violations found on ${path}`, async ({ page }) => {
       await page.goto(path);
       const { violations } = await new AxeBuilder({ page })
@@ -107,17 +134,19 @@ test.describe('Accessibility', () => {
 });
 
 test.describe('Performance', () => {
-  test('the page loads in under 200 KB', async ({ page }) => {
-    let bytes = 0;
-    page.on('response', async (response) => {
-      if (response.url().startsWith('http://localhost')) {
-        bytes += (await response.body().catch(() => Buffer.alloc(0))).length;
-      }
+  for (const path of pages) {
+    test(`${path} loads in under 200 KB`, async ({ page }) => {
+      let bytes = 0;
+      page.on('response', async (response) => {
+        if (response.url().startsWith('http://localhost')) {
+          bytes += (await response.body().catch(() => Buffer.alloc(0))).length;
+        }
+      });
+      await page.goto(path, { waitUntil: 'networkidle' });
+      expect(bytes).toBeGreaterThan(0);
+      expect(bytes).toBeLessThan(200 * 1024);
     });
-    await page.goto('/', { waitUntil: 'networkidle' });
-    expect(bytes).toBeGreaterThan(0);
-    expect(bytes).toBeLessThan(200 * 1024);
-  });
+  }
 });
 
 test.describe('Published test results', () => {

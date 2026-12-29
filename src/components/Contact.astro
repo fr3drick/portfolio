@@ -1,0 +1,21 @@
+---
+import { person } from '../data/content.js';
+
+const { text, subject } = Astro.props;
+---
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Work with me</h2>
+    <p class="contact-text">{text}</p>
+    <p>
+      <a class="action" href={`mailto:${person.email}?subject=${encodeURIComponent(subject)}`}>Email me about a role</a>
+    </p>
+    <p class="contact-note">I’m also open to the occasional freelance project.</p>
+    <p class="elsewhere">
+      <a href={`mailto:${person.email}`}>{person.email}</a>
+      <a href={person.linkedin}>LinkedIn</a>
+      <a href={person.github}>GitHub</a>
+    </p>
+  </div>
+</section>
