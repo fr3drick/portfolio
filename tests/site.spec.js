@@ -32,6 +32,17 @@ test.describe('Content and navigation', () => {
     }
   });
 
+  test('project and certificate links open in a new tab', async ({ page }) => {
+    await page.goto('/');
+    const links = page.locator('#projects a, #certifications a');
+    expect(await links.count()).toBeGreaterThan(0);
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener');
+      await expect(link).toHaveAccessibleName(/, opens in a new tab$/);
+    }
+  });
+
   test('unknown addresses show the not found page', async ({ page }) => {
     const response = await page.goto('/no-such-page');
     expect(response.status()).toBe(404);

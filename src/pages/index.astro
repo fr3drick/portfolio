@@ -66,7 +66,14 @@ const mail = (subject) => `mailto:${person.email}?subject=${encodeURIComponent(s
       caseStudies.map((project) => (
         <article class="case">
           <h3>
-            <a href={project.link}>{project.title}</a>
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener"
+              aria-label={`${project.title}, opens in a new tab`}
+            >
+              {project.title}
+            </a>
           </h3>
           <div>
             <p class="case-problem">{project.problem}</p>
@@ -81,7 +88,14 @@ const mail = (subject) => `mailto:${person.email}?subject=${encodeURIComponent(s
       {
         otherProjects.map((project) => (
           <li>
-            <a href={project.link}>{project.title}</a>
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener"
+              aria-label={`${project.title}, opens in a new tab`}
+            >
+              {project.title}
+            </a>
             <span>{project.text}</span>
           </li>
         ))
@@ -110,7 +124,12 @@ const mail = (subject) => `mailto:${person.email}?subject=${encodeURIComponent(s
               <td>{cert.issuer}</td>
               <td>
                 {cert.link ? (
-                  <a href={cert.link} aria-label={`Verify ${cert.issuer} ${cert.name}`}>
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`Verify ${cert.issuer} ${cert.name}, opens in a new tab`}
+                  >
                     Verify
                   </a>
                 ) : (
