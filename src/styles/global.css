@@ -10,7 +10,12 @@
   --aside: 15rem;
 }
 
-/* The DevOps page swaps the yellow for a sky blue. Keep in step with themeColors in Base.astro. */
+/* Yellow is for the QA page. The others have their own colour, kept in step with themeColors in Base.astro. */
+[data-theme='home'] {
+  --accent: #7fd8a0;
+  --paper: var(--accent);
+}
+
 [data-theme='devops'] {
   --accent: #7cc6ff;
 }
@@ -194,6 +199,35 @@ h3 {
 
 .not-found p {
   margin-top: 1.5rem;
+}
+
+/* Landing page */
+.landing-text {
+  margin-top: 1.75rem;
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.landing-links {
+  max-width: 42rem;
+  margin-top: 2.5rem;
+  border-top: 2px solid var(--ink);
+  list-style: none;
+}
+
+.landing-links li {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0 1rem;
+  padding-block: 0.9rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.landing-links a {
+  justify-self: start;
+  font-weight: 650;
 }
 
 /* Sections */
@@ -458,6 +492,10 @@ tbody th {
   th,
   td {
     padding-right: 0.75rem;
+  }
+
+  .landing-links li {
+    grid-template-columns: 1fr;
   }
 
   .cert-code {

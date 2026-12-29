@@ -3,9 +3,16 @@ import '@fontsource-variable/archivo/standard.css';
 import '../styles/global.css';
 import { person } from '../data/content.js';
 
-// home is the page that the menu links belong to.
-const { title, description, theme = 'qa', home = '/', image: imagePath = '/og.png' } = Astro.props;
-const themeColors = { qa: '#ffc91f', devops: '#7cc6ff' };
+// Each resume passes its own address as home, and menu to show links to its sections.
+const {
+  title,
+  description,
+  theme = 'home',
+  home = '/',
+  image: imagePath = '/og.png',
+  menu = false,
+} = Astro.props;
+const themeColors = { home: '#7fd8a0', qa: '#ffc91f', devops: '#7cc6ff' };
 const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
 const canonical = Astro.site ? new URL(path, Astro.site) : null;
 const image = Astro.site ? new URL(imagePath, Astro.site) : null;
@@ -33,12 +40,16 @@ const image = Astro.site ? new URL(imagePath, Astro.site) : null;
     <header class="site-header">
       <div class="wrap">
         <a class="site-name" href={home}>{person.name}</a>
-        <nav aria-label="Main">
-          <a href={`${home}#about`}>About</a>
-          <a href={`${home}#work`}>Work</a>
-          <a href={`${home}#projects`}>Projects</a>
-          <a href={`${home}#contact`}>Contact</a>
-        </nav>
+        {
+          menu && (
+            <nav aria-label="Main">
+              <a href={`${home}#about`}>About</a>
+              <a href={`${home}#work`}>Work</a>
+              <a href={`${home}#projects`}>Projects</a>
+              <a href={`${home}#contact`}>Contact</a>
+            </nav>
+          )
+        }
       </div>
     </header>
     <main id="main" tabindex="-1">
