@@ -27,14 +27,12 @@ test.describe('Content and navigation', () => {
   }
 
   for (const path of pages) {
-    test(`both contact routes on ${path} open an email to Fredrick`, async ({ page }) => {
+    test(`the contact button on ${path} opens an email to Fredrick`, async ({ page }) => {
       await page.goto(path);
-      for (const name of ['Email me about a role', 'Email me about a project']) {
-        await expect(page.getByRole('link', { name })).toHaveAttribute(
-          'href',
-          /^mailto:fredrickirubor@gmail\.com\?subject=.+/,
-        );
-      }
+      await expect(page.getByRole('link', { name: 'Email me about a role' })).toHaveAttribute(
+        'href',
+        /^mailto:fredrickirubor@gmail\.com\?subject=.+/,
+      );
     });
   }
 
