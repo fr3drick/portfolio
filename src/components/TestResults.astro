@@ -3,6 +3,7 @@ import results from '../data/test-results.json';
 import { person } from '../data/content.js';
 
 const liveUrl = `https://raw.githubusercontent.com/${person.repo}/ci-results/test-results.json`;
+const runLinkText = results.runUrl ? 'See the full run' : 'See the code and tests';
 const formatDate = (iso) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
@@ -28,8 +29,14 @@ const formatDate = (iso) =>
       }
     </ul>
     <p class="results-links">
-      <a href={results.runUrl ?? `https://github.com/${person.repo}`} data-run-link>
-        {results.runUrl ? 'See the full run' : 'See the code and tests'}
+      <a
+        href={results.runUrl ?? `https://github.com/${person.repo}`}
+        target="_blank"
+        rel="noopener"
+        aria-label={`${runLinkText}, opens in a new tab`}
+        data-run-link
+      >
+        {runLinkText}
       </a>
       <span>&copy; {new Date().getFullYear()} {person.name}</span>
     </p>
@@ -69,6 +76,7 @@ const formatDate = (iso) =>
       const link = footer.querySelector('[data-run-link]');
       link.href = latest.runUrl;
       link.textContent = 'See the full run';
+      link.setAttribute('aria-label', 'See the full run, opens in a new tab');
     }
   }
 
