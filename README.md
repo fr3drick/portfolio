@@ -39,7 +39,7 @@ npm test
 
 Stop any running preview first with `npx astro preview stop`, because Astro allows only one per project.
 
-GitHub Actions runs the tests on pull requests and on every push to `main`. Runs on `main` publish a summary to the `ci-results` branch, and the site footer shows it. If that summary can't be loaded, the footer shows `src/data/test-results.json` instead. To refresh that file after a local run, use `npm run test:report`.
+GitHub Actions runs the tests on pull requests into `main` and on every push to `main`. Pushes to other branches don't start a run. Runs on `main` publish a summary to the `ci-results` branch, and the site footer shows it. If that summary can't be loaded, the footer shows `src/data/test-results.json` instead. To refresh that file after a local run, use `npm run test:report`.
 
 ## Deployment
 
