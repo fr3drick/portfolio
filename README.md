@@ -45,29 +45,34 @@ GitHub Actions runs the tests on pull requests and on every push to `main`. Runs
 
 ### Webhook Listener Setup
 
-The server uses [webhook](https://github.com/adnanh/webhook) to receive GitHub events, managed with `pm2`. It only redeploys for pushes to `main` that carry a valid GitHub signature.
+The server uses [webhook](https://github.com/adnanh/webhook) to receive GitHub events, managed with `pm2`. It only redeploys for pushes to `main` that carry a valid GitHub signature. The listener accepts local connections only, and Apache passes requests to it over HTTPS.
 
 1. Generate a secret with `openssl rand -hex 32`. Don't commit it.
-2. In the GitHub webhook settings, paste it into **Secret** and set **Content type** to `application/json`.
-3. Start the listener with the same secret:
+2. In the site's HTTPS virtual host, add this line above the `ProxyPass /` line, because Apache uses the first match:
+
+   ```apache
+   ProxyPass /hooks/redeploy-portfolio http://127.0.0.1:9000/hooks/redeploy-portfolio
+   ```
+
+   Then run `sudo apache2ctl configtest && sudo systemctl reload apache2`.
+3. In the GitHub webhook settings:
+   - Set **Payload URL** to `https://efeirubor.name.ng/hooks/redeploy-portfolio`.
+   - Set **Content type** to `application/json`.
+   - Paste the secret into **Secret**.
+   - Keep **SSL verification** enabled.
+4. Start the listener with the same secret:
 
 ```bash
 export PORTFOLIO_WEBHOOK_SECRET='your-secret'
+export SITE_URL='https://efeirubor.name.ng'
 pm2 delete portfolio-webhook
-pm2 start webhook --name "portfolio-webhook" -- -hooks $HOME/portfolio/hooks.json -template -port 9000 -hotreload -verbose
+pm2 start webhook --name "portfolio-webhook" -- -hooks $HOME/portfolio/hooks.json -template -ip 127.0.0.1 -port 9000 -hotreload -verbose
 pm2 save
 ```
 
-`-template` is required, because `hooks.json` reads the secret from the environment. The server must accept inbound traffic on port `9000`.
-
-### Moving a server from the old version
-
-Do this once, by hand, after the redesign is merged:
-
-1. Check that `node -v` is 22.23.4 or later.
-2. In `$HOME/portfolio`, run `git status`. If only the mode of `scripts/redeploy-portfolio.sh` has changed, run `git checkout scripts/redeploy-portfolio.sh`.
-3. Run `git pull origin main`, then `scripts/redeploy-portfolio.sh`.
-4. Restart the webhook listener as shown above. Until then, the old listener keeps accepting unsigned requests.
+- `-template` is required, because `hooks.json` reads the secret from the environment.
+- `-ip 127.0.0.1` keeps the listener off the public internet. Don't open port `9000` in the firewall.
+- `SITE_URL` is passed on to the redeploy script. Without it, shared links lose their preview image.
 
 ### Redeploy Script
 
