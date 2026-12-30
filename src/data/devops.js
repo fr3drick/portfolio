@@ -63,6 +63,13 @@ export const jobs = [
 
 export const featuredProjects = [
   {
+    title: 'Container Scanning Lab',
+    link: 'https://github.com/fr3drick/container_scanning',
+    lead: 'A container security lab that compares a vulnerable image with a hardened one.',
+    text: 'Terraform defines a local kind cluster and an AWS environment, and Kyverno policies block workloads that break the rules. GitHub Actions scans both images every week and on every change, with a pass or fail security gate.',
+    tools: 'Trivy, Grype, Syft, Terraform, Kubernetes, Kyverno, AWS EKS and ECR, GitHub Actions',
+  },
+  {
     title: 'Self-hosted GitLab',
     link: 'https://git.efeirubor.name.ng',
     lead: 'GitLab Community Edition, running on a Linux VM in Oracle Cloud.',
@@ -87,6 +94,11 @@ export const featuredProjects = [
 
 export const otherProjects = [
   {
+    title: 'Azure Bicep deployment',
+    link: 'https://github.com/fr3drick/azure_devops_bicep_deployment',
+    text: 'Azure storage defined as code in Bicep, with pipelines for GitHub Actions and Azure Pipelines.',
+  },
+  {
     title: 'This website',
     link: 'https://github.com/fr3drick/portfolio',
     text: 'Built with Astro, tested with Playwright, and redeployed to Oracle Cloud on every push.',
@@ -108,9 +120,12 @@ export const skills = [
   {
     level: 'Advanced',
     names:
-      'GitHub Actions, GitLab CI, Azure Pipelines, Jenkins, AWS CodeBuild, Microsoft Azure, RestAssured, Selenium with Java, Java, JavaScript, SQL, agile working',
+      'GitHub Actions, GitLab CI, Azure Pipelines, Jenkins, AWS CodeBuild, Docker, Microsoft Azure, RestAssured, Selenium with Java, Java, JavaScript, SQL, agile working',
   },
-  { level: 'Intermediate', names: 'AWS, Oracle Cloud Infrastructure, Linux server administration' },
+  {
+    level: 'Intermediate',
+    names: 'AWS, Oracle Cloud Infrastructure, Linux server administration, Terraform, Kubernetes, Bicep',
+  },
 ];
 
 const istqb = 'https://atsqa.org/certified-testers/profile/4fbd62c084374414a1c4b6c0d78f1754';
