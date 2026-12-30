@@ -1,0 +1,32 @@
+{
+  "finishedAt": "2026-12-30T02:46:06.213Z",
+  "commit": "9a2b1b42e6d39f181eb42d6863fd58257852365c",
+  "runUrl": "https://github.com/fr3drick/portfolio/actions/runs/52665381786",
+  "groups": [
+    {
+      "name": "Content and navigation",
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "name": "Layout",
+      "passed": 26,
+      "failed": 0
+    },
+    {
+      "name": "Accessibility",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "name": "Performance",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "Published test results",
+      "passed": 2,
+      "failed": 0
+    }
+  ]
+}
